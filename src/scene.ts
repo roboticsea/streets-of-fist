@@ -81,6 +81,9 @@ export class StreetScene extends Phaser.Scene {
     this.input.keyboard!.on('keydown-P', () => this.togglePause());
     this.input.keyboard!.on('keydown-ESC', () => this.togglePause());
     this.input.on('pointerdown', () => this.start());
+    this.input.on('pointerup', () => {
+      if (this.started && !this.paused && this.state.status === 'playing') void this.music.start();
+    });
     this.makeHud();
     this.makeTouchControls();
     this.makeOverlays();
